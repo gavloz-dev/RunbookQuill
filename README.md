@@ -6,6 +6,8 @@
 
 # RunbookQuill
 
+<!-- mcp-name: io.github.harsh-h4x/runbookquill -->
+
 **Find the right runbook, not another command runner.**
 
 RunbookQuill is an open-source, local, read-only Markdown catalog and MCP server
@@ -26,7 +28,15 @@ responses, scan networks, or modify files.
 Python 3.10+ is required. The official Python MCP SDK v1 is pinned to its compatible
 major version (`mcp>=1.29,<2`); v2 compatibility has not been verified.
 
-Download the wheel from [GitHub Releases](https://github.com/harsh-h4x/RunbookQuill/releases)
+The verified [PyPI release](https://pypi.org/project/runbookquill/0.3.0/) is available as `runbookquill==0.3.0`:
+
+```sh
+python -m venv .venv
+.venv/bin/python -m pip install runbookquill==0.3.0
+.venv/bin/runbookquill --version
+```
+
+Alternatively, download the wheel from [GitHub Releases](https://github.com/harsh-h4x/RunbookQuill/releases)
 and install it in a dedicated virtual environment:
 
 ```sh
@@ -37,8 +47,7 @@ python -m venv .venv
 ```
 
 On Windows, substitute `.venv\Scripts\python.exe` and `.venv\Scripts\runbookquill.exe`.
-Alternatively, clone this repository and run `python -m pip install .`. The package
-is not published to PyPI. Dependency installation may need network access;
+Alternatively, clone this repository and run `python -m pip install .`. Dependency installation may need network access;
 the server itself uses stdio and only local in-memory snapshots.
 
 ## MCP setup
@@ -159,6 +168,6 @@ python -m build
 
 The project includes a real stdio MCP client integration test, catalog tests,
 and package CI. This is an early preview, not an enterprise-certified product.
-Contributions and reproducible synthetic test cases are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [the publishing setup](docs/PUBLISHING.md), or open a [GitHub Discussion](https://github.com/harsh-h4x/RunbookQuill/discussions).
+Contributions and reproducible synthetic test cases are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [the PyPI publishing setup](docs/PUBLISHING.md), [MCP Registry readiness](docs/MCP_REGISTRY.md), or open a [GitHub Discussion](https://github.com/harsh-h4x/RunbookQuill/discussions).
 
 MIT license · Independent open-source project.
