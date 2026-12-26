@@ -132,9 +132,22 @@ or customer evidence. See [SECURITY.md](SECURITY.md).
 
 ## Real MCP demo
 
-![Actual synthetic MCP protocol demonstration](assets/runbookquill-demo.gif)
+![RunbookQuill terminal transcript replay showing six initialized read-only MCP tools, synthetic catalog search, section outline and paginated reference output](assets/terminal-demo.gif)
 
-[View the screenshot](assets/runbookquill-demo.png) · [Run the stdio client](examples/demo_client.py)
+[View the final terminal screenshot](assets/terminal-demo.png) · [Read the captured transcript and runtime note](assets/terminal-demo.txt) · [Run the stdio client](examples/demo_client.py)
+
+Actual source-built v0.3.0 demo on Linux / Python 3.12.16 (MCP SDK 1.29.0).
+The silent animation replays recorded terminal output at presentation speed, not
+wall-clock timing. It uses the four bundled synthetic documents, no live IT
+systems or client data; it does not execute retrieved instructions. One
+non-fatal MCP dependency warning is noted in the transcript.
+
+From an installed checkout in an activated virtual environment:
+
+```sh
+runbookquill --version
+python examples/demo_client.py
+```
 
 ## Develop
 
