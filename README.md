@@ -50,6 +50,18 @@ On Windows, substitute `.venv\Scripts\python.exe` and `.venv\Scripts\runbookquil
 Alternatively, clone this repository and run `python -m pip install .`. Dependency installation may need network access;
 the server itself uses stdio and only local in-memory snapshots.
 
+## First trial: no MCP application required
+
+After installing `runbookquill==0.3.0` in the virtual environment above, download and review the repository's [version-pinned synthetic MCP client](https://github.com/harsh-h4x/RunbookQuill/blob/v0.3.0/examples/demo_client.py). Save the source as `demo_client.py`, then run it from your working directory:
+
+```sh
+.venv/bin/python demo_client.py
+```
+
+On Windows, use `.venv\Scripts\python.exe demo_client.py` instead. The client starts a local stdio server, discovers six read-only tools, searches four bundled fictional documents, selects the service health review and returns a bounded excerpt. It does not execute any retrieved instruction. See the [recorded Linux transcript](assets/terminal-demo.txt) for expected output; native Windows execution of this particular walkthrough was not independently tested.
+
+**Independent feedback welcome:** did all six tools initialize, and was the returned excerpt useful? Share your platform, version, and whether the example worked in [Discussions](https://github.com/harsh-h4x/RunbookQuill/discussions). Use only synthetic runbooks. If you see a reproducible problem, [open an issue](https://github.com/harsh-h4x/RunbookQuill/issues) without private data. The server's approved-document retrieval is local; a separate MCP host may transmit content.
+
 ## MCP setup
 
 Example JSON configuration (for MCP hosts that use the `mcpServers` structure;
