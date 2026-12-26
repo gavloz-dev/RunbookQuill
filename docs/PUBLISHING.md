@@ -12,7 +12,7 @@ For the official MCP Registry, the verified v0.3.0 PyPI artifact does not contai
 
 The current [Tests and package workflow](../.github/workflows/ci.yml) runs unit tests, builds a wheel/source distribution and uploads build artifacts across Ubuntu, Windows and macOS with Python 3.10 and 3.12. It uses read-only repository access. Before any new public release, review the whole matrix and identify the exact candidate commit; documentation status is not a substitute for tests.
 
-The last reviewed [CI run #52020519568](https://github.com/harsh-h4x/RunbookQuill/actions/runs/52020519568) for commit `08e0ce2f6bcf29750d6bbcc309ca5bf789dde6f3` completed with five successful jobs; the macOS/Python 3.10 job was cancelled. GitHub's overall conclusion is failure, so this run is not an all-platform pass. No functional test failure was reported among the completed successful jobs. The reason for cancellation was not established in this documentation review.
+The reviewed [CI run #52020519568](https://github.com/harsh-h4x/RunbookQuill/actions/runs/52020519568) for commit `08e0ce2f6bcf29750d6bbcc309ca5bf789dde6f3` initially completed with five successful jobs and a cancelled macOS/Python 3.10 job. After a verified rerun, all six matrix jobs completed successfully and GitHub reports overall success. This applies to that specific commit, not any future release candidate.
 
 For the future candidate:
 
