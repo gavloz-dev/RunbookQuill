@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+- Packaging-only patch: carry the exact MCP Registry ownership marker through wheel and sdist metadata.
+- Synchronize the candidate distribution version and registry metadata; include server.json in the source archive.
+- No new MCP tools, data sources, commands, permissions, or I/O capabilities. Registry publication remains a separate owner-reviewed step.
+
 ## 0.3.0
 - Added metadata-only catalog identity and deterministic snapshot digest.
 - Added bounded section-only reads with nested heading handling and page boundaries.

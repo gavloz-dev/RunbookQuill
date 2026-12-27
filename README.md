@@ -6,6 +6,8 @@
 
 # RunbookQuill
 
+<!-- mcp-name: io.github.harsh-h4x/runbookquill -->
+
 **Find the right runbook, not another command runner.**
 
 RunbookQuill is an open-source, local, read-only Markdown catalog and MCP server
@@ -23,23 +25,44 @@ responses, scan networks, or modify files.
 
 ## Install
 
+Version 0.3.1 is a packaging and metadata patch with unchanged read-only MCP behavior. Before using a newly published package, verify its actual availability and version on PyPI. This release does not itself establish an MCP Registry listing.
+
 Python 3.10+ is required. The official Python MCP SDK v1 is pinned to its compatible
 major version (`mcp>=1.29,<2`); v2 compatibility has not been verified.
 
-Download the wheel from [GitHub Releases](https://github.com/harsh-h4x/RunbookQuill/releases)
+The existing verified [PyPI release](https://pypi.org/project/runbookquill/0.3.0/) is available as `runbookquill==0.3.0`. When the 0.3.1 release candidate is publicly available and reviewed, substitute `0.3.1`.
+
+```sh
+python -m venv .venv
+.venv/bin/python -m pip install runbookquill==0.3.0
+.venv/bin/runbookquill --version
+```
+
+Alternatively, obtain and verify the 0.3.1 wheel from the reviewed release or a local build
 and install it in a dedicated virtual environment:
 
 ```sh
 python -m venv .venv
 # Linux/macOS:
-.venv/bin/python -m pip install ./runbookquill-0.3.0-py3-none-any.whl
+.venv/bin/python -m pip install ./runbookquill-0.3.1-py3-none-any.whl
 .venv/bin/runbookquill --version
 ```
 
 On Windows, substitute `.venv\Scripts\python.exe` and `.venv\Scripts\runbookquill.exe`.
-Alternatively, clone this repository and run `python -m pip install .`. The package
-is not published to PyPI. Dependency installation may need network access;
+Alternatively, clone this repository and run `python -m pip install .`. Dependency installation may need network access;
 the server itself uses stdio and only local in-memory snapshots.
+
+## First trial: no MCP application required
+
+After installing `runbookquill==0.3.0` in the virtual environment above, download and review the repository's [version-pinned synthetic MCP client](https://github.com/harsh-h4x/RunbookQuill/blob/v0.3.0/examples/demo_client.py). Save the source as `demo_client.py`, then run it from your working directory:
+
+```sh
+.venv/bin/python demo_client.py
+```
+
+On Windows, use `.venv\Scripts\python.exe demo_client.py` instead. The client starts a local stdio server, discovers six read-only tools, searches four bundled fictional documents, selects the service health review and returns a bounded excerpt. It does not execute any retrieved instruction. See the [recorded Linux transcript](assets/terminal-demo.txt) for expected output; native Windows execution of this particular walkthrough was not independently tested.
+
+**Independent feedback welcome:** did all six tools initialize, and was the returned excerpt useful? Share your platform, version, and whether the example worked in [Discussions](https://github.com/harsh-h4x/RunbookQuill/discussions). Use only synthetic runbooks. If you see a reproducible problem, [open an issue](https://github.com/harsh-h4x/RunbookQuill/issues) without private data. The server's approved-document retrieval is local; a separate MCP host may transmit content.
 
 ## MCP setup
 
@@ -155,9 +178,22 @@ or customer evidence. See [SECURITY.md](SECURITY.md).
 
 ## Real MCP demo
 
-![Actual synthetic MCP protocol demonstration](assets/runbookquill-demo.gif)
+![RunbookQuill terminal transcript replay showing six initialized read-only MCP tools, synthetic catalog search, section outline and paginated reference output](assets/terminal-demo.gif)
 
-[View the screenshot](assets/runbookquill-demo.png) · [Run the stdio client](examples/demo_client.py)
+[View the final terminal screenshot](assets/terminal-demo.png) · [Read the captured transcript and runtime note](assets/terminal-demo.txt) · [Run the stdio client](examples/demo_client.py)
+
+Actual source-built v0.3.0 demo on Linux / Python 3.12.16 (MCP SDK 1.29.0).
+The silent animation replays recorded terminal output at presentation speed, not
+wall-clock timing. It uses the four bundled synthetic documents, no live IT
+systems or client data; it does not execute retrieved instructions. One
+non-fatal MCP dependency warning is noted in the transcript.
+
+From an installed checkout in an activated virtual environment:
+
+```sh
+runbookquill --version
+python examples/demo_client.py
+```
 
 ## Develop
 
@@ -169,6 +205,6 @@ python -m build
 
 The project includes a real stdio MCP client integration test, catalog tests,
 and package CI. This is an early preview, not an enterprise-certified product.
-Contributions and reproducible synthetic test cases are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [the publishing setup](docs/PUBLISHING.md), or open a [GitHub Discussion](https://github.com/harsh-h4x/RunbookQuill/discussions).
+Contributions and reproducible synthetic test cases are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [the PyPI publishing setup](docs/PUBLISHING.md), [MCP Registry readiness](docs/MCP_REGISTRY.md), or open a [GitHub Discussion](https://github.com/harsh-h4x/RunbookQuill/discussions).
 
 MIT license · Independent open-source project.

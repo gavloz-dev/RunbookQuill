@@ -1,60 +1,30 @@
 # Official MCP Registry readiness
 
-**Status: prepared for maintainer review, not published.**
+**Status: version 0.3.1 package declaration prepared for owner review; not listed.** The [server.json](../server.json) describes the 0.3.1 candidate, a local, read-only Markdown reference server. Do not submit this declaration until the matching immutable PyPI artifact is public and its description marker independently verified. The proposed personal namespace is `io.github.harsh-h4x/runbookquill`.
 
-The repository contains [server.json](../server.json) for the released v0.3.0
-preview, proposing the identifier `io.github.harsh-h4x/runbookquill`.
-The record describes local, read-only reference retrieval and links to the
-version-specific installation guide. It does not declare a remote endpoint or
-a package in a public registry. GitHub Release wheel installation is manual;
-RunbookQuill is not on PyPI. The official registry accepts a manual-installation
-record with an HTTPS `websiteUrl` in place of package or remote declarations.
+## Verified public status (December 26, 2026)
 
-## Pre-publication check
+- Official MCP Registry [read-only search](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.harsh-h4x%2Frunbookquill) returned HTTP 200 with zero records. This is not a name reservation.
+- [PyPI 0.3.0](https://pypi.org/project/runbookquill/0.3.0/) is published with wheel, source distribution, owner `harsh-h4x`, and Trusted Publishing provenance. Its published description is stale and does not contain the required MCP ownership marker (see [PyPI JSON metadata](https://pypi.org/pypi/runbookquill/0.3.0/json)).
+- The candidate README contains the exact ownership marker for the v0.3.1 build. The v0.3.0 public artifact is unchanged.
+- The candidate metadata describes only the matching `runbookquill` v0.3.1 PyPI package via stdio; it declares no remote endpoint. This declaration is not yet eligible for submission until the public package and description marker have been verified.
 
-- The metadata was checked against the official 2025-12-11 JSON schema
-  using a Draft 7 JSON Schema validator with format checking.
-- The official registry's public search returned HTTP 200 with zero results for
-  the proposed identifier during preparation. Availability can change; this
-  does not reserve the name.
-- The versioned guide corresponds to the existing v0.3.0 release.
-- No registry authentication, publication, or terms acceptance was performed.
+## Owner-only next step
 
-## Maintainer-only steps
+Read the [terms of service](https://modelcontextprotocol.io/registry/terms-of-service) before proceeding. The registry publishes metadata under CC0; a listing is not certification or endorsement. The owner's personal GitHub authorization is required.
 
-Before any submission, the repository owner should read and agree to the
-[current Registry Terms of Service](https://modelcontextprotocol.io/registry/terms-of-service).
-Verify that the submission accurately describes the project and that you have
-the right to release the metadata. The service publishes metadata under CC0,
-including the repository's public GitHub namespace; third-party registries can
-reuse it. The software package remains under its own license. The registry and
-project are independent; a listing is not certification or endorsement.
+1. Install the official publisher tool using the [quickstart](https://modelcontextprotocol.io/registry/quickstart). Review its source and verified release.
+2. From the repository root, review and validate `server.json` with `mcp-publisher validate server.json`.
+3. If the owner agrees to the terms and approves this public submission, personally authenticate using `mcp-publisher login github`; use the account controlling the personal namespace. Keep device codes and tokens private.
+4. Only after independently verifying the public PyPI v0.3.1 package and exact ownership marker, the authorized owner may submit the matching metadata using `mcp-publisher publish`. Verify the matching version and URL through the public search before reporting success, then log out using `mcp-publisher logout`.
 
-1. Install the official publisher CLI using the
-   [official quickstart](https://modelcontextprotocol.io/registry/quickstart).
-2. From this repository, run `mcp-publisher validate server.json` and address any
-   reported issues. This is separate from namespace authentication or publication.
-3. Once the owner has reviewed the metadata and terms, the owner may personally
-   authorize the GitHub device authentication flow using
-   `mcp-publisher login github`. Use the account that owns the proposed personal
-   namespace. Never share device codes or tokens.
-4. Only after confirming that the owner approves a public submission, publish
-   the reviewed metadata using the official CLI as described in the quickstart.
-5. Recheck the public search below and verify identifier, version, and website URL.
-   Do not claim publication until the matching public record is actually visible.
+The automated PyPI install record must wait until the reviewed v0.3.1 candidate is built, tested and published containing the exact `mcp-name: io.github.harsh-h4x/runbookquill` line in its package description. Confirm that marker in the new public PyPI JSON, use the matching version in the MCP record, and follow the package-specific verification rules. Do not overwrite an existing PyPI version or add a package declaration for 0.3.0 without the required marker.
 
-Public search (read-only):
-https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.harsh-h4x%2Frunbookquill
+No authentication, terms acceptance or registry publication was performed during this readiness update.
 
-For future versions, update metadata to point at the matching verified release.
-Only add a PyPI package declaration when the package is actually published and
-the official package ownership-verification requirements are satisfied.
-
-## Official references
+## Official guidance
 
 - [Registry requirements](https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/server-json/official-registry-requirements.md)
-- [Generic server.json format and manual installation example](https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/server-json/generic-server-json.md)
 - [Pinned JSON schema](https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json)
-- [Authentication and namespace ownership](https://modelcontextprotocol.io/registry/authentication)
-- [Registry terms](https://modelcontextprotocol.io/registry/terms-of-service)
-- [Publisher CLI command reference](https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/cli/commands.md)
+- [Quickstart and package verification](https://modelcontextprotocol.io/registry/quickstart)
+- [Authentication](https://modelcontextprotocol.io/registry/authentication)

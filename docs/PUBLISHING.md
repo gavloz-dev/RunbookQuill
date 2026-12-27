@@ -1,23 +1,25 @@
 # PyPI publishing (maintainer setup)
 
-RunbookQuill's wheel and source archive are released through GitHub Releases.
-PyPI publication is not activated. Do not assume the package is available there.
+RunbookQuill v0.3.0 is now available at [PyPI](https://pypi.org/project/runbookquill/0.3.0/) as a wheel and source distribution as of December 26, 2026. The public PyPI listing identifies owner `harsh-h4x` and Trusted Publishing provenance. The published README still reflects the pre-publication state; the GitHub README is updated. PyPI release artifacts are immutable.
 
-The manual `publish-pypi.yml` workflow supports official PyPI Trusted Publishing
-without a long-lived API token. It is never triggered by a normal push.
+The existing manual publish workflow supports Trusted Publishing. This documentation update does not alter it or authorize a new release.
 
-A verified PyPI project owner or maintainer must:
-1. Confirm the package name is available or owned by the authorized account.
-2. In PyPI's Publishing settings, configure a pending publisher (new project) or
-   an existing trusted publisher with owner `harsh-h4x`, repository
-   `RunbookQuill`, workflow `publish-pypi.yml`, environment `pypi`.
-3. In GitHub, configure the `pypi` environment with appropriate protection, and
-   select a reviewed release tag for the manually dispatched workflow.
-4. Review the tag and artifact validation before approving the publish job.
+For a future version, the authorized project owner should review the release, including test results, artifact metadata, release tag and organization-approved publishing settings. Use PyPI's existing project publishing settings and GitHub's reviewed release workflow only if still appropriately configured; no change to account permissions is proposed here. See [PyPI's Trusted Publishers guide](https://docs.pypi.org/trusted-publishers/adding-a-publisher/) and [Python Packaging guidance](https://packaging.python.org/en/latest/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows/).
 
-Official guidance: https://docs.pypi.org/trusted-publishers/adding-a-publisher/
-and https://packaging.python.org/en/latest/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows/.
+For the official MCP Registry, the verified v0.3.0 PyPI artifact does not contain the required `mcp-name:` ownership marker. This marker is now in the GitHub README for a future reviewed version, but a new package release must be built, tested and published before declaring it as an installable PyPI package in the MCP Registry. See [MCP Registry readiness](MCP_REGISTRY.md).
 
-Do not paste PyPI tokens into issues, source files, or chats. This repository does
-not contain registry credentials. Registry setup and ownership remain pending
-until verified by the maintainer.
+## Release candidate verification gates
+
+The current [Tests and package workflow](../.github/workflows/ci.yml) runs unit tests, builds a wheel/source distribution and uploads build artifacts across Ubuntu, Windows and macOS with Python 3.10 and 3.12. It uses read-only repository access. Before any new public release, review the whole matrix and identify the exact candidate commit; documentation status is not a substitute for tests.
+
+The reviewed [CI run #52020519568](https://github.com/harsh-h4x/RunbookQuill/actions/runs/52020519568) for commit `08e0ce2f6bcf29750d6bbcc309ca5bf789dde6f3` initially completed with five successful jobs and a cancelled macOS/Python 3.10 job. After a verified rerun, all six matrix jobs completed successfully and GitHub reports overall success. This applies to that specific commit, not any future release candidate.
+
+For the future candidate:
+
+1. Review a full passing CI matrix and the exact release tag, without changing repository permissions or adding publishing credentials.
+2. Build wheel and sdist, inspect their metadata and package contents, including bundled synthetic Markdown data. Confirm the description includes the exact registry ownership marker and the expected version; do not change an existing immutable PyPI release.
+3. In a fresh environment, install the candidate wheel and run the version check, the bundled synthetic stdio client and test suite. Test Windows bundled mode separately from the POSIX-only custom-directory mode. Keep private runbooks out of build artifacts.
+4. Generate and independently verify artifact SHA-256 digests. Confirm the license, dependency ranges and known limits in the release note.
+5. The owner reviews and initiates only the already-authorized publication workflow if appropriate. Verify the immutable public metadata and matching artifact version before preparing any automated registry declaration. The MCP Registry remains subject to its own verification and owner authorization.
+
+Never put tokens or device codes into issues, source files or chats.
