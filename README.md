@@ -25,10 +25,12 @@ responses, scan networks, or modify files.
 
 ## Install
 
+Version 0.3.1 is a packaging and metadata patch with unchanged read-only MCP behavior. Before using a newly published package, verify its actual availability and version on PyPI. This release does not itself establish an MCP Registry listing.
+
 Python 3.10+ is required. The official Python MCP SDK v1 is pinned to its compatible
 major version (`mcp>=1.29,<2`); v2 compatibility has not been verified.
 
-The verified [PyPI release](https://pypi.org/project/runbookquill/0.3.0/) is available as `runbookquill==0.3.0`:
+The existing verified [PyPI release](https://pypi.org/project/runbookquill/0.3.0/) is available as `runbookquill==0.3.0`. When the 0.3.1 release candidate is publicly available and reviewed, substitute `0.3.1`.
 
 ```sh
 python -m venv .venv
@@ -36,13 +38,13 @@ python -m venv .venv
 .venv/bin/runbookquill --version
 ```
 
-Alternatively, download the wheel from [GitHub Releases](https://github.com/harsh-h4x/RunbookQuill/releases)
+Alternatively, obtain and verify the 0.3.1 wheel from the reviewed release or a local build
 and install it in a dedicated virtual environment:
 
 ```sh
 python -m venv .venv
 # Linux/macOS:
-.venv/bin/python -m pip install ./runbookquill-0.3.0-py3-none-any.whl
+.venv/bin/python -m pip install ./runbookquill-0.3.1-py3-none-any.whl
 .venv/bin/runbookquill --version
 ```
 

@@ -6,6 +6,16 @@
     "url": "https://github.com/harsh-h4x/RunbookQuill",
     "source": "github"
   },
-  "version": "0.3.0",
-  "websiteUrl": "https://github.com/harsh-h4x/RunbookQuill/blob/v0.3.0/README.md"
+  "version": "0.3.1",
+  "websiteUrl": "https://github.com/harsh-h4x/RunbookQuill",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "runbookquill",
+      "version": "0.3.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
 }
